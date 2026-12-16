@@ -3,6 +3,7 @@ import type { Lesson, Move } from './types'
 
 export interface Attempt {kind:'预测'|'解释'; choice:number; correct:boolean}
 export interface Entry {
+  observationView?:'rig'|'diagram'|'data'
   moves:Move[]; transfer:Move[]; mode:'practice'|'transfer'; prediction:number|null; explanation:number|null
   attempts:Attempt[]; note:string; finished:boolean; goalsDone:boolean; updated:string; focus:number
 }
@@ -44,7 +45,7 @@ export function readBook(text:string,lessons:Lesson[]):Book {
       if(choice===null) throw Error('缺少作答')
       return {kind:value.kind,choice,correct:choice===quiz.answer}
     })
-    book.entries[key]={moves:parseMoves(raw.moves,lesson),transfer:parseMoves(raw.transfer,lesson),mode:raw.mode==='transfer'?'transfer':'practice',prediction,explanation,attempts,note:raw.note,finished:raw.finished,goalsDone:raw.goalsDone,updated:new Date(raw.updated).toISOString(),focus:typeof raw.focus==='number'&&Number.isInteger(raw.focus)&&raw.focus>=0&&raw.focus<lesson.parts.length?raw.focus:0}
+    book.entries[key]={...(raw.observationView==='rig'||raw.observationView==='diagram'||raw.observationView==='data'?{observationView:raw.observationView}:{}),moves:parseMoves(raw.moves,lesson),transfer:parseMoves(raw.transfer,lesson),mode:raw.mode==='transfer'?'transfer':'practice',prediction,explanation,attempts,note:raw.note,finished:raw.finished,goalsDone:raw.goalsDone,updated:new Date(raw.updated).toISOString(),focus:typeof raw.focus==='number'&&Number.isInteger(raw.focus)&&raw.focus>=0&&raw.focus<lesson.parts.length?raw.focus:0}
   }
   book.last=typeof data.last==='number'&&book.entries[data.last]?data.last:null
   return book
