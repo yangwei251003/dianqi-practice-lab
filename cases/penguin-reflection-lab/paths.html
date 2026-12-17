@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>学习路径 - EE 学习联想原型</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/penguin-professor.svg" type="image/svg+xml">
+</head>
+<body>
+<aside class="demo-notice" role="note">离线合成演示 · 不发送输入 · 学习/写作联想，非心理评估或诊断</aside>
+  <div class="bg-grid"></div>
+  <div class="bg-cloud cloud-1"></div>
+  <div class="bg-cloud cloud-2"></div>
+  <div class="bg-cloud cloud-3"></div>
+  <div class="cloud-particle p1"></div>
+  <div class="cloud-particle p2"></div>
+  <div class="cloud-particle p3"></div>
+  <div class="cloud-particle p4"></div>
+  <div class="cloud-particle p5"></div>
+
+  <header class="site-header">
+    <div class="logo">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="icon" role="img">
+          <path d="M13 2L4 13h6l-1 9 11-13h-6l-1-7z" />
+        </svg>
+      </div>
+      <div class="logo-text">
+        <div class="logo-title">EE 合成场景与学习联想</div>
+        <div class="logo-sub">企鹅学习联想实验室</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="how.html">工作流程</a>
+      <a href="freud.html">弗洛伊德基础</a>
+      <a class="active" href="paths.html">学习路径</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="page-hero dream-zone">
+      <div>
+        <div class="eyebrow">学习路径库</div>
+        <h1>把合成场景拆分成可执行的 EE 学习练习</h1>
+        <p>企鹅教授为常见课程提供路径模板，方便你快速落地。</p>
+      </div>
+      <div class="page-hero-visual">
+        <img class="penguin-illustration" src="assets/penguin-professor.svg" alt="企鹅教授头像" />
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>课程练习主题路径</h2>
+        <p>选择你的方向，制定一周或两周的训练计划。</p>
+        <div class="symbol-row" aria-hidden="true">
+          <svg viewBox="0 0 30 14">
+            <path d="M1 7h4l2-4 4 8 4-8 2 4h4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg viewBox="0 0 30 14">
+            <path d="M1 7h6M9 3v8M13 3v8M15 7h6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg viewBox="0 0 26 14" class="gate">
+            <path d="M2 3h8c4 0 8 4 8 4s-4 4-8 4H2z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+      <div class="flow-grid">
+        <div class="flow-card" id="plc" tabindex="-1">
+          <h3>PLC 与逻辑控制</h3>
+          <p>适用于梯形图、继电器控制、现场故障排查压力。</p>
+        </div>
+        <div class="flow-card" id="analog" tabindex="-1">
+          <h3>模拟电路与仪表</h3>
+          <p>适用于运放、滤波、电路调试、测量误差焦虑。</p>
+        </div>
+        <div class="flow-card" id="motor" tabindex="-1">
+          <h3>电机与电力系统</h3>
+          <p>适用于电机启动、负载波动、保护动作失误担忧。</p>
+        </div>
+        <div class="flow-card" id="digital" tabindex="-1">
+          <h3>数字系统与 FPGA</h3>
+          <p>适用于时序逻辑、综合失败、时钟约束压力。</p>
+        </div>
+        <div class="flow-card" id="signal" tabindex="-1">
+          <h3>信号与系统</h3>
+          <p>完成一组傅里叶变换，比较计算结果与仿真频谱。</p>
+        </div>
+        <div class="flow-card" id="embedded" tabindex="-1">
+          <h3>嵌入式与控制</h3>
+          <p>梳理外设初始化流程，对照两段调试日志定位差异。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="section-title">
+        <h2>学习路径模板</h2>
+        <p>可直接复制到你的学习计划中。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>模块</th>
+              <th>核心薄弱点</th>
+              <th>建议行动</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PLC 逻辑控制</td>
+              <td>扫描周期与互锁逻辑</td>
+              <td>完成 3 组梯形图案例 + 1 次现场模拟故障排查</td>
+            </tr>
+            <tr>
+              <td>模拟电路</td>
+              <td>运放稳定性与噪声</td>
+              <td>重新推导 2 个经典电路 + 2 次实验调试记录</td>
+            </tr>
+            <tr>
+              <td>电机与电力系统</td>
+              <td>启动过程、保护配置</td>
+              <td>列出 5 个故障场景并写出处理步骤</td>
+            </tr>
+            <tr>
+              <td>信号与系统</td>
+              <td>频域理解、滤波器设计</td>
+              <td>完成 2 个频域分析作业 + 1 次仿真</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>企鹅教授提醒</h2>
+        <p>学习路径不是惩罚，而是你对自己的支持策略。</p>
+      </div>
+      <div class="quote-box">
+        企鹅教授：焦虑意味着你在乎。把它拆成小步骤，你会看到自己每天都在进步。
+      </div>
+    </section>
+
+    <section class="cta-strip">
+      <div>
+        <h3>想要更个性化的路径？</h3>
+        <p>输入你的梦境，系统会自动生成。</p>
+      </div>
+      <div class="cta-strip-actions">
+        <a class="cta primary" href="index.html#input">开始解读</a>
+        <a class="cta ghost" href="how.html">了解流程</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <h4>企鹅学习联想实验室</h4>
+          <p>EE 学生的压力分析与学习支持平台。</p>
+        </div>
+        <div>
+          <h4>快速入口</h4>
+          <div class="footer-links">
+            <a href="index.html">首页</a>
+            <a href="how.html">工作流程</a>
+            <a href="freud.html">弗洛伊德基础</a>
+          </div>
+        </div>
+        <div>
+          <h4>课程说明</h4>
+          <p>本项目是工程课程创作联想原型，不用于心理评估、诊断或治疗。</p>
+        </div>
+      </div>
+      <div class="footer-note">© 2026 企鹅教授 · EE 学习联想原型</div>
+      <p class="legal-links"><a href="licenses/PROJECT_MIT.txt">MIT许可</a> · <a href="licenses/THIRD_PARTY_NOTICES.md">素材与第三方说明</a></p>
+    </footer>
+  </main>
+</body>
+</html>
+

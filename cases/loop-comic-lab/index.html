@@ -1,0 +1,148 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>闭环漫画体验课 · 漫画闯关</title>
+<style>
+*{box-sizing:border-box}body{--i:#142944;--b:#1553d5;--m:#087462;--y:#ffcf48;--w:#fffdf6;margin:0;color:var(--i);font:16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;background-color:#f8f4e9;background-image:radial-gradient(#dcd7c7 1px,transparent 1px);background-size:14px 14px}main,nav{max-width:1160px;margin:auto;padding:18px 24px}nav,.row,.art{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread,nav{justify-content:space-between}header{background:var(--w);border-bottom:3px solid}nav{padding-block:12px}strong,b,h1,h2,h3{font-weight:900}nav strong{font-size:20px}button,input,textarea{font:inherit;color:inherit}button,.card,.panel,.banner,textarea,input{border:2px solid var(--i);border-radius:13px;background:var(--w)}button,.card,.panel,.banner{box-shadow:3px 4px var(--i)}button{cursor:pointer;font-weight:750;padding:9px 17px;line-height:1.45}button:hover{background:#ffe995;transform:translateY(-1px);color:var(--i)}button:active{box-shadow:1px 1px;transform:translate(2px,2px)}button:disabled{opacity:.5;cursor:default}.small,nav button{padding:6px 12px;font-size:14px;box-shadow:2px 2px var(--i)}.blue,.chosen{color:white;background:var(--b)}.yellow{background:var(--y)}.green{background:#a2e4c6}.bad{background:#ffc3ae}.ok{color:var(--m)}.no{color:#ab3628}
+h1,h2,h3,p{margin:0 0 12px;overflow-wrap:anywhere}h1{font-size:clamp(27px,4vw,45px);line-height:1.32;letter-spacing:-1px}h2{font-size:23px;line-height:1.5}h3{font-size:19px}.lead{font-size:18px;font-weight:bold}.card,.banner{padding:24px;margin:16px 0}.banner{background:linear-gradient(112deg,#ffdc69 0 62%,#ffca3d 62%);border-width:3px;display:flex;align-items:center;justify-content:space-between;overflow:hidden}.poster{width:36%;min-width:250px;display:flex;align-items:flex-end;transform:rotate(3deg)}.poster svg{width:51%}.poster svg+svg{transform:scaleX(-1) translateX(8%)}.kicker,small,.sub{font-size:14px;font-weight:700;color:#465574}.kicker{letter-spacing:2px;color:var(--b)}.grid,.panels,.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin:18px 0}.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.grid button{text-align:left;padding:20px}.grid button strong{font-size:21px;display:block;margin:6px 0}.num{display:inline-block;background:var(--i);color:white;padding:1px 9px;border-radius:6px;font-size:14px;font-weight:800}.meter{background:#e3e9ef;border-radius:7px;height:10px;overflow:hidden;margin:13px 0 7px}.meter i{display:block;height:100%;background:#149e85}.panel{padding:13px;background:#ffdb71;overflow:hidden;border-width:3px;display:flex;flex-direction:column;justify-content:space-between;position:relative}.p1{background:#b1e6d7}.p2{background:#adcafc}.p3{background:#ffb9a5}.talk{background:white;border:2px solid;border-radius:22px;padding:9px 12px;font-weight:900;font-size:18px;position:relative;margin-bottom:11px;line-height:1.42}.talk b{font-size:14px;background:var(--i);color:white;border-radius:30px;padding:4px 6px;margin-right:8px}.talk:after{position:absolute;content:'';bottom:-9px;left:12%;width:14px;height:14px;background:white;border:solid var(--i);border-width:0 2px 2px 0;transform:skew(-16deg) rotate(45deg)}.art{flex-wrap:nowrap;gap:1%;background:radial-gradient(#14294424 1px,transparent 1.5px);background-size:6px 6px;flex:1}.hero{width:26%;align-self:flex-end}.scene{width:73%;background:#fffef7;border:2px solid;border-radius:9px}.scene svg,.hero svg{display:block;width:100%}.tip{font-weight:bold;margin-top:9px;text-align:center;background:#ffffffb8;font-size:15px;border-radius:6px;padding:4px}.list{display:grid;gap:11px;margin:15px 0}.list button,.answers button{text-align:left}.list button{display:flex;justify-content:space-between;gap:9px}.list span{min-width:4em}.mark{color:var(--b);font-weight:800}summary{cursor:pointer;font-weight:800}details{margin:12px 0}label{display:block;border-radius:8px;background:#eef3fa;margin:8px 0;padding:10px;cursor:pointer}textarea,input{padding:10px;width:100%;margin:6px 0}input[type=checkbox]{width:20px;height:20px;vertical-align:middle;margin:0 12px 0 0;accent-color:var(--m)}input[type=range]{accent-color:var(--b)}.nums button{min-width:42px}.quote{border-left:5px solid var(--b);padding:10px 14px;background:#edf3ff;margin:13px 0;white-space:pre-wrap;overflow-wrap:anywhere}.zoom{max-width:680px;margin:auto}.zoom svg{display:block;width:100%}a{color:var(--b)}.aside{background:#fff2be;padding:14px;border-radius:12px;margin:14px 0}hr{border:0;border-top:2px dashed #a4b2c3;margin:20px 0}footer{padding:15px 0;text-align:center;font-size:13px;color:#48556a}
+@media screen and (max-width:950px){.trio{grid-template-columns:repeat(2,minmax(0,1fr))}.panels.trio{grid-template-columns:1fr}.panels.trio .panel{max-width:580px;width:100%;margin:auto}.poster{min-width:185px}}
+@media screen and (max-width:730px){.panels,.grid,.answers{grid-template-columns:1fr}main,nav{padding:12px}.card,.banner{padding:15px}.banner{display:block;position:relative}.poster{display:none}h2{font-size:19px}.row{gap:9px}nav{gap:7px}nav strong{font-size:18px}button{padding:9px 13px}.talk{font-size:17px}nav button{padding:5px 9px}.grid button{padding:14px}body{font-size:16px}}
+@page{size:A4;margin:0}
+@media print{body{background:#fffdf6;print-color-adjust:exact;-webkit-print-color-adjust:exact}header,footer{display:none}main{padding:0}.sheet{width:210mm;height:296mm;break-after:page;padding:11mm 12mm;display:flex;flex-direction:column;font-size:15px;line-height:1.55}.sheet:last-child{break-after:auto}.sheet h2{font-size:21px;margin:12px 0}.sheet h1{font-size:29px;margin:10px 0}.sheet .panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0 20px}.sheet .panel{padding:10px;border-width:2px}.sheet .talk{font-size:16px;padding:7px 8px}.sheet .tip{font-size:14px;margin-top:4px;padding:1px}.sheet .quote{margin:7px 0}.sheet p{margin:4px 0}.end{margin-top:auto;border-top:1px solid;padding-top:8px}.sheet .aside{margin:6px 0}.sheet .num{font-size:14px}.sheet .solo .scene{width:68%}.sheet .solo .hero{width:23%}}
+@media print{.working{flex:1;margin:16px 0 20px;background:repeating-linear-gradient(transparent 0 32px,#c7cfdb 32px 33px);color:#667486;font-size:14px}.sheet.t3{padding:8mm 11mm;font-size:14px;line-height:1.42}.t3 h1{font-size:24px;margin:7px 0 0}.t3 h2{font-size:17px;margin:5px 0}.t3 .talk{font-size:15px;padding:4px 6px}.t3 .panel{padding:7px}.t3 .tip{font-size:13px}.t3 .scene{width:66%}.t3 .hero{width:25%}.t3 .panels{gap:10px;margin:8px 0}.t3 .quote{padding:6px 10px}.t3 h3{font-size:16px;margin:4px 0}.sheet.t4 h2{font-size:19px;margin:10px 0}.sheet.t4 .end{margin-top:auto}.sheet .tip{line-height:1.35}}
+</style>
+<header><nav><strong>⚡ 闭环漫画体验课</strong><div class="row"><button onclick="home()">关卡地图</button><button onclick="setup()">抽卷</button><button onclick="catalog(5)">错题本</button></div></nav></header>
+<main id="view"></main><footer id="foot"></footer><script>
+const db=[{"t":0,"q":"房间目标是 23℃，温度计报 21℃。若按目标减读数，偏差是 +2℃。","a":"√","o":[],"story":[["小屋还差几度？","设定 23℃~温度计 21℃"],["先排好两个数。","23>减 21>2"],["现在偏差是正的。","e = 23 − 21~+2℃"]],"why":"先写目标再减测量值。","points":["目标减实测"],"title":"小屋取暖","quiz":["实测 24℃ 呢？","−1℃","+1℃"],"id":0,"i":1,"ch":0},{"t":1,"q":"风扇目标 600 转/分，测得 640 转/分。哪一个是反馈值？","a":"D","o":["40","−40","600","640"],"story":[["风扇收到命令。","600>电机>转动"],["转速表报了一个数。","传感器~640 转/分"],["测回来的才是反馈。","loop"]],"why":"目标 600，实测 640，两者之差是 −40。","points":["看准传感器读数"],"title":"风扇的回信","quiz":["偏差是多少？","−40","40"],"id":1,"i":1,"ch":0},{"t":2,"q":"两个放大箱串联，增益分别为 3 和 7，合计增益是____。","a":"21","o":[],"story":[["输入一份。","1>×3>3"],["再扩大七倍。","3>×7>21"],["首尾比一比。","总增益 = 21 / 1~21 倍"]],"why":"串联的输出逐次放大。","points":["两次相乘"],"title":"放大箱接力","quiz":["输入为 2，输出呢？","42","21"],"id":2,"i":1,"ch":0},{"t":3,"q":"用自己的话说明智能花盆如何根据土壤湿度自动浇水。","a":"设定目标，测湿度，按干湿差异调整供水，再测。","o":[],"story":[["花盆快干了！","目标 65%~读数 48%"],["要先比一下。","65>减 48>17"],["补水以后再测量。","loop"]],"why":"把测到的结果用于后续调整，形成反馈。","points":["设定希望达到的湿度","读取实际湿度","偏干时补水，达到目标时停水","再次检测"],"title":"会喝水的花盆","quiz":["只用定时器能知道土壤湿度吗？","不能","能"],"id":3,"i":1,"ch":0},{"t":4,"q":"小水池目标 70 cm，初始深度 40 cm。注水使水深增加 18 cm，求前后偏差。","a":"初始偏差 30 cm，注水后偏差 12 cm。","o":[],"story":[["先读水尺。","tank:70:40"],["打开阀门。","40>加 18>58"],["还没到终点。","tank:70:58"]],"why":"水位增加，目标保持不变。","points":["初始偏差 70−40=30 cm","更新水深 40+18=58 cm","再次计算 70−58=12 cm"],"title":"池边的两次读数","quiz":["再涨 12 cm 差多少？","0 cm","12 cm"],"id":4,"i":1,"ch":0}],app=document.getElementById('view'),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const ink='#142944',blue='#1553d5',red='#d4442c',mint='#0a7968',gold='#ffca48',white='#fffdf6'
+const path=(d,c=ink,w=3,f='none',dash='')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+f+'" stroke-dasharray="'+dash+'"/>'
+const box=(x,y,w,h,f=white,r=7,c=ink,b=2)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+b+'"/>'
+const circle=(x,y,r,f=white,c=ink,b=2)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+b+'"/>'
+const tx=(x,y,t,n=17,c=ink,a='middle')=>'<text x="'+x+'" y="'+y+'" font-size="'+n+'" text-anchor="'+a+'" font-weight="800" fill="'+c+'">'+esc(t)+'</text>'
+const line=(a,b,c,d,col,w,dash)=>path('M'+a+' '+b+'L'+c+' '+d,col,w,'none',dash)
+function arrow(x,y,u,v,c=blue,w=3){let a=Math.atan2(v-y,u-x);return line(x,y,u,v,c,w)+path('M'+[u-9*Math.cos(a-.46),v-9*Math.sin(a-.46)]+'L'+[u,v]+' '+[u-9*Math.cos(a+.46),v-9*Math.sin(a+.46)],c,w)}
+const X=(x,y,r=6)=>line(x-r,y-r,x+r,y+r,red,3.4)+line(x+r,y-r,x-r,y+r,red,3.4)
+function svg(s,v='0 0 300 150'){return '<svg viewBox="'+v+'" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">'+s+'</svg>'}
+function hero(cat,m){
+let s=path('M22 111Q12 85 44 76Q78 75 78 111Z',ink,4,cat?'#ff943d':'#5386f7')+box(38,91,20,16,gold,3)
+s+=path(m===0?'M71 97Q88 94 81 76':m===1?'M69 97L93 67':'M68 95L94 90',ink,12)+circle(m===0?81:92,m===0?76:m===1?67:90,7)
+s+='<g transform="rotate('+(m===0?-8:m===1?6:-3)+' 48 56)">'
+if(cat)s+=path('M10 47L9 11Q10 6 34 24Q47 20 60 24L79 8Q84 5 83 45C108 97 -8 98 10 47Z',ink,4,'#ffb43c')+path('M16 32L16 20L26 27M68 28L77 19L76 32',red,2,'#f57c61')+box(19,51,57,27,white,14,white)+path('M43 25L44 34M51 25L52 32M12 60L1 57M13 66L3 69',ink,3)
+else s+=line(43,27,43,11,ink,4)+circle(43,10,6,red)+box(2,40,91,25,'#6193e3',7,ink,4)+box(8,23,80,59,white,18,ink,4)+box(17,34,62,38,ink,12)
+let c=cat?ink:'#79fff1'
+for(let x of [36,63])s+=m===2?path('M'+(x-5)+' 53q5 -11 10 0',c,4):box(x-2,43,5,m===0?13:10,c,3,c)
+s+=m===0?circle(49,62,4,red,c):path('M44 61q6 7 12 -1',c,3)
+s+=path('M22 59l6 1M70 59l5 -1','#ff856a',4)+'</g>'
+s+=m===0?tx(89,24,'?',25,red):m===1?path('M86 32l8 -9M89 40l10 -3',red,4):path('M84 29l4 -10 4 10 8 4 -8 3 -4 10 -4 -10 -8 -3Z',ink,2,gold)
+return svg(s,'-3 0 107 111')}
+const fit=(t,w=266,max=22)=>Math.min(max,w/[...t].reduce((n,i)=>n+(/[ -~]/.test(i)?.61:1),0))
+function chart(a,q){
+let [k,h,j]=a.split(':'),s='',L=(...p)=>s+=line(...p),T=(...p)=>s+=tx(...p),A=(...p)=>s+=arrow(...p),P=(...p)=>s+=path(...p),C=(...p)=>s+=circle(...p),B=(...p)=>s+=box(...p)
+if(a.includes('~')){let [u,v]=a.split('~');B(5,15,290,117,white,12);T(150,61,u,fit(u),blue);L(28,76,272,76,ink,1,'5 6');T(150,110,v,fit(v,262,19))}
+else if(a.includes('>')){let g=a.split('>');g.forEach((r,i)=>{let w=300/g.length,x=w*i+w/2;B(x-w*.38,41,w*.76,64,[white,'#ffdc74','#a4e7d3'][i]);T(x,80,r,fit(r,w*.7,21));if(i)A(x-w*.62+2,73,x-w*.38-2,73)})}
+else if(k==='tank'){P('M61 14V130H208V14',ink,5);B(64,129-j,141,+j,'#6dcef2',0,'none');L(40,129-h,239,129-h,red,3,'7 5');T(252,119-h,h,20,red);T(134,Math.min(121,153-j),j,19);P('M8 18H92V33',ink,9);if(+h>+j)P('M92 41V'+(123-j),'#379ede',6,'none','6 7');T(253,139,'目标',16,red)}
+else if(['loop','open'].includes(k)){A(5,51,65,51);C(81,51,15);T(81,57,'Σ');A(96,51,134,51);B(135,24,77,53,gold);T(174,58,'G',24);A(212,51,287,51);T(24,36,'R');T(268,36,'C');if(k==='loop'){P('M242 51V119H81',mint);A(81,119,81,67,mint);T(61,88,'−',24,red);T(164,110,'反馈',17,mint)}else T(151,121,'没有回程信号',18,red)}
+return svg(s)}
+const tips={}
+function panel(q,i){
+let [words,k]=q.story[i],cat=i%2===0
+return '<div class="panel p'+i%4+'"><div class="talk"><b>'+('0'+(i+1)).slice(-2)+'</b>'+esc(words)+'</div><div class="art"><div class="hero">'+hero(cat,i===q.story.length-1?2:i%3)+'</div><div class="scene">'+chart(k,q)+'</div></div>'+(tips[k]&&q.t>2&&!(k==="peak"&&q.i===1)?'<div class="tip">'+esc(tips[k])+'</div>':'')+'</div>'}
+
+const names=['判断题','选择题','填空题','简答题','综合题','错题'],defaults=[1,1,1,1,1],desc=[],group=t=>db.filter(q=>q.t===t),demo=db.length<10,key='auto-lab-comic-v3-'+db.length
+let st={pass:{},bad:{},seen:{},last:0},persist=true
+try{Object.assign(st,JSON.parse(localStorage.getItem(key)||'{}'))}catch{persist=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(st))}catch{persist=false}foot.textContent=persist?'学习进度保存在当前浏览器 · 换设备或移动文件可能无法读取':'当前环境无法保存进度，请保持页面打开'}
+const btn=(v,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+v+'</button>',tag=q=>names[q.t]+' '+String(q.i).padStart(2,'0'),ids=o=>Object.keys(o).length,score=()=>ids(st.pass),ans=q=>(q.t===2?q.a.replaceAll('|','　／　'):q.a)+(q.o.length?' · '+q.o['ABCD'.indexOf(q.a)]:''),opts=q=>q.o.map((o,i)=>'<div><b>'+'ABCD'[i]+'</b>　'+esc(o)+'</div>').join('')
+function show(s,top=true){app.innerHTML=s;save();if(top)scrollTo(0,0)}
+function meter(a,b){return '<div class="meter"><i style="width:'+100*a/b+'%"></i></div>'+a+' / '+b+' 已通过'}
+function home(){
+let need=(st.seen[st.last]&&!st.pass[st.last]?db[st.last]:null)||db.find(q=>q.t===3&&!st.pass[q.id])||db.find(q=>!st.pass[q.id])||db[0]
+show(`<section class="banner"><div><div class="kicker">自控研究所　/　互动体验</div><h1>跟着小橘，修好控制台</h1><p>小橘提问，阿环画图。读完就合上漫画，试着自己答。</p><div class="row">${btn(score()||ids(st.seen)?'继续闯关':'从简答题开始','learn('+need.id+')','blue')}${btn('随机抽卷','setup()')}</div></div><div class="poster">${hero(true,0)+hero(false,1)}</div></section>
+<div class="row spread"><h2 style="margin:0">我的关卡　${score()} / ${db.length}</h2><b>★ 记忆徽章　${ids(st.medals||{})} / ${db.filter(q=>q.t>=3).length}</b><div class="row">${st.exam?btn(st.exam.done?'查看上次试卷':'继续上次试卷','resume()','green'):''}${btn('错题重练 · '+ids(st.bad),'catalog(5)')}</div></div>
+<div class="grid trio">${names.slice(0,5).map((n,i)=>{let bank=group(i);return btn('<span class="num">0'+(i+1)+'</span><strong>'+n+'题　→</strong><small>'+(demo?'原创示例':desc[i])+'</small>'+meter(bank.filter(q=>st.pass[q.id]).length,bank.length),'catalog('+i+')',i===3?'yellow':i===4?'green':'')}).join('')}
+${btn('<span class="num">★</span><strong>模拟考场　→</strong>按题型随机抽取，交卷后揭晓答案<br><br>'+(demo?'5 题体验':'课堂小测'),'setup()')}</div>
+<section class="card"><h3>零基础先认这几个符号</h3><p>把控制系统想成自动加水。想要的水位是给定 r，实际水位是输出 c，水尺送回读数 b。用 e = r − b 决定还要加多少。把结果送回去纠偏，就形成了闭环。</p><details><summary>公式里的 s、G、ζ 和图上的叉圆是什么意思？</summary><p>s 是把微分方程改写成代数式时用的复变量。G(s) 像机器的说明书，描述输入如何变成输出。把 s 换成 jω，就能看不同频率下的响应。j² = −1，ω 是角频率，lg 是以 10 为底的对数。</p><p>约分后，分母的根叫极点 ×，分子的根叫零点 ○。根轨迹是改变增益时闭环极点留下的路径。横轴是实部，竖轴是虚部。ζ 读作泽塔，表示阻尼比。ωn 是无阻尼自然频率。</p></details><details><summary>通关规则和资料说明</summary>原题独立作答正确或自评要点全部命中，点确认后点亮一题。错题重新过关后移出。漫画后的追问用于巩固，不计成绩。所有例题均为独立编写的课堂小练习。</details></section>`)
+}
+function catalog(t){
+let arr=t===5?db.filter(q=>st.bad[q.id]):group(t)
+show('<div class="row spread"><h2>'+names[t]+' · '+arr.length+' 道</h2>'+btn('回地图','home()')+'</div>'+(arr.length?'<div class="row">'+btn('逐题读漫画','learn('+arr[0].id+','+t+')','yellow')+btn('直接练这一组','start(['+arr.map(q=>q.id)+'])','blue')+'</div>':'<div class="card">目前没有错题。'+btn('去答题','setup()')+'</div>')+'<div class="list">'+arr.map(q=>btn('<div><small>'+tag(q)+(st.medals?.[q.id]?'　★ ':'　')+(st.pass[q.id]?'✓ 已通过':st.bad[q.id]?'待复习':st.seen[q.id]?'已读':'未读')+'</small><br>'+esc(q.q)+'</div><span class="mark">看漫画 ›</span>','learn('+q.id+','+t+')')).join('')+'</div>')
+}
+const comic=q=>'<div class="panels '+(q.t<3?'trio':'')+'">'+q.story.map((_,i)=>panel(q,i)).join('')+'</div>'
+const points=q=>q.points.map((p,i)=>'<p><b class="mark">'+(i+1)+'　</b>'+esc(p)+'</p>').join('')
+function explanation(q){return '<div class="quote"><b>参考答案　</b>'+esc(ans(q))+'</div><p>'+esc(q.why)+'</p>'+(q.t<3?'<b class="mark">记一句　'+esc(q.points[0])+'</b>':'<h3>按这个顺序回忆</h3>'+points(q))}
+function lab(){return ''}
+function challenge(q){let a=q.quiz,b=[1,2];if(Math.random()<.5)b.reverse();return '<div class="aside"><h3>换个条件　'+esc(a[0])+'</h3><div class="row">'+b.map(i=>btn(esc(a[i]),'tryit(this,'+i+')')).join('')+'<strong></strong></div></div>'}
+function tryit(b,i){b.className=i===1?'green':'bad';b.parentNode.lastElementChild.textContent=i===1?'答对了！':'再想想，回看上一格。'}
+function puzzle(q){
+if(q.t<3)return ''
+return '<section class="card" id="puzzle"><h3>记忆挑战 · 拼回答案</h3><p>先读一遍要点，再把它们按讲解顺序拼回来。拼好后，试试不看提示口述。</p>'+btn('打乱要点，开始拼答','mix('+q.id+')','yellow')+'</section>'
+}
+let puzzlePos=0
+function mix(id){
+let q=db[id],p=document.getElementById('puzzle'),a=shuffle(q.points.map((_,i)=>i))
+if(a.every((x,i)=>x===i))a.reverse()
+puzzlePos=0
+p.innerHTML='<h3>按讲解顺序拼答 · '+q.title+'</h3><b id="cue">先选第一步</b><div class="list">'+a.map(i=>btn(esc(q.points[i]),'piece(this,'+i+','+id+')')).join('')+'</div><div id="chain"></div>'
+p.scrollIntoView({block:'start'})}
+function piece(b,i,id){
+let q=db[id],cue=document.getElementById('cue')
+if(i!==puzzlePos){b.className='bad';cue.textContent='这一步稍后再用。想想第 '+(puzzlePos+1)+' 步。';return}
+b.disabled=true;b.className='green';puzzlePos++
+document.getElementById('chain').innerHTML+='<p><b>'+puzzlePos+'　</b>'+esc(q.points[i])+'</p>'
+cue.textContent='已拼回 '+puzzlePos+' / '+q.points.length
+if(puzzlePos===q.points.length){
+st.medals??={};st.medals[id]=true;save()
+document.getElementById('puzzle').innerHTML='<h3>★ 记忆徽章　'+q.title+'</h3><p>试着把刚才的步骤连起来说一遍。</p>'+btn('脱离提示答题','solo('+id+','+q.t+')','blue')+' '+btn('再拼一次','mix('+id+')')
+}}
+function learn(id,t=db[id].t){
+let q=db[id];st.seen[id]=1;st.last=id
+show(`<div class="row spread">${btn('‹ '+names[t],'catalog('+t+')','small')}<b>${tag(q)}　${q.ch?'第 '+q.ch+' 章':''}</b></div><section class="card"><h2>${esc(q.q)}</h2>${opts(q)}</section><h2>第 ${q.i} 话　${q.title}</h2>${comic(q)}${lab(q)}${puzzle(q)}<section class="card">${explanation(q)}${challenge(q)}<div class="row">${btn('合上漫画，答原题','solo('+id+','+t+')','blue')}${next(q,t)}</div></section>`)
+}
+function next(q,t){let a=db.find(z=>z.id>q.id&&(t===5?st.bad[z.id]:z.t===t));return a?btn('下一话 →','learn('+a.id+','+t+')'):btn('返回题单','catalog('+t+')')}
+function setup(){
+show('<section class="card"><div class="kicker">模拟考场</div><h2>这一卷想练多少？</h2><p>同一卷内不重复，可以跳题。交卷后按题查看漫画和答案。简答、综合可以写在纸上，再按要点自评。</p><div class="row">'+btn('默认配额','preset(1)','green')+btn('全题库','preset(2)')+'</div><div class="grid">'+defaults.map((n,i)=>'<label>'+names[i]+'　最多 '+group(i).length+' 题<input type="number" min="0" max="'+group(i).length+'" value="'+Math.min(group(i).length,n)+'" oninput="total()"></label>').join('')+'</div><div class="row">'+btn('开始新卷','draw()','blue')+'<b id="total"></b>'+(st.exam?btn('回上次试卷','resume()'):'')+'</div></section>');total()}
+const inputs=()=>[...app.querySelectorAll('input[type=number]')]
+function preset(m){inputs().forEach((e,i)=>e.value=m===2?e.max:m===0&&i===2?0:Math.min(+e.max,defaults[i]));total()}
+function total(){document.getElementById('total').textContent='共 '+inputs().reduce((s,e)=>s+Number(e.value),0)+' 题'}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function draw(){let a=inputs();if(a.some(e=>!e.value||!e.checkValidity()))return alert('请填入范围内的整数。');start(a.flatMap((e,i)=>shuffle(group(i)).slice(0,+e.value).map(q=>q.id)))}
+let run
+function start(arr){if(!arr.length)return alert('至少选择一道题。');if(st.exam&&!st.exam.done&&!confirm('开始新卷会替换未交的试卷，继续吗？'))return;run=st.exam={arr,pos:0,w:{},done:false};question()}
+function solo(id,t){run={arr:[id],pos:0,w:{},one:true,t};question()}
+function resume(){run=st.exam;run.done?summary():question()}
+function item(){return db[run.arr[run.pos]]}
+function record(){let k=item().id;return run.w[k]??={v:[],checks:[]}}
+function setVal(i,v){record().v[i]=v;save()}
+function pick(i){setVal(0,i);question(false)}
+function ready(r){return r?.v.some(x=>String(x??'').trim())||r?.paper}
+function go(i){run.pos=i;question()}
+function question(top=true){
+let q=item(),r=record(),p=run.pos,l=run.arr.length
+let form=q.t<2?'<div class="answers">'+(q.t?q.o:['正确　√','错误　×']).map((x,i)=>btn((q.t?'ABCD'[i]+'　':'')+esc(x),'pick('+i+')',r.v[0]===i?'chosen':'')).join('')+'</div>':q.t===2?q.a.split('|').map((_,i)=>'<input aria-label="第 '+(i+1)+' 空" placeholder="第 '+(i+1)+' 空" oninput="setVal('+i+',this.value)" value="'+esc(r.v[i]||'')+'">').join(''):'<textarea rows="6" placeholder="写下你记得的要点或计算过程…" oninput="setVal(0,this.value)">'+esc(r.v[0]||'')+'</textarea><label><input type="checkbox" '+(r.paper?'checked':'')+' onchange="record().paper=this.checked;save()">已在纸上作答或口述</label>'
+show('<div class="row spread"><b>'+(run.one?'独立挑战':'第 '+(p+1)+' / '+l+' 题')+'　'+tag(q)+'</b>'+btn(run.one?'重新读漫画':'保存并退出',run.one?'learn('+q.id+','+run.t+')':'home()','small')+'</div><section class="card"><h2>'+esc(q.q)+'</h2>'+form+'<div class="row">'+(p?btn('上一题','go('+(p-1)+')'):'')+(p<l-1?btn('下一题 →','go('+(p+1)+')','blue'):'')+btn(run.one?'核对答案':'交卷','finish()','yellow')+'</div></section>'+(run.one?'':'<section class="card"><h3>答题卡　<small>绿色表示已作答或已开始填写</small></h3><div class="row nums">'+run.arr.map((id,i)=>btn(i+1,'go('+i+')','small '+(p===i?'blue':ready(run.w[id])?'green':''))).join('')+'</div></section>'),top)}
+const norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/[\s,，。·*×]/g,'').replace(/[−–]/g,'-').replace(/(系统|通道|控制|特性|环节|方法|法|型)$/,'')
+function grade(q,v){
+if(!q.t)return ['√','×'][v[0]]===q.a
+if(q.t===1)return 'ABCD'[v[0]]===q.a
+if(q.t!==2)return null
+let a=q.a.split('|').map(norm),b=a.map((_,i)=>norm(v[i]))
+return b.join('/')===a.join('/')}
+function mark(id,yes){if(yes){st.pass[id]=1;delete st.bad[id]}else{delete st.pass[id];st.bad[id]=1}save()}
+function finish(){
+let missing=run.arr.filter(id=>!ready(run.w[id])).length
+if(missing&&!run.one&&!confirm('还有 '+missing+' 题未答。现在交卷吗？'))return
+run.done=true
+run.arr.forEach(id=>{let q=db[id],r=run.w[id]??={v:[],checks:[]};r.pass=ready(r)?grade(q,r.v):false;if(r.pass!==null)mark(id,r.pass)})
+run.one?review(0):summary()}
+function summary(){
+let n=run.arr.filter(id=>run.w[id].pass).length,pending=run.arr.filter(id=>run.w[id].pass===null),miss=run.arr.filter(id=>run.w[id].pass===false)
+show('<section class="card"><div class="kicker">本卷战报</div><h1>通过 '+n+' / '+run.arr.length+' 题</h1><p>待自评 '+pending.length+'　需重练 '+miss.length+'　按题数统计</p><div class="row">'+(pending.length?btn('开始自评','review('+run.arr.indexOf(pending[0])+')','blue'):miss.length?btn('只重练这卷错题','start(['+miss+'])','yellow'):btn('全部通过 · 再来一卷','setup()','green'))+btn('返回地图','home()')+'</div></section><div class="list">'+run.arr.map((id,i)=>{let q=db[id],p=run.w[id].pass;return btn('<div>'+tag(q)+'　'+q.title+'</div><span>'+(p===null?'待评':p?'✓ 通过':'重练')+' ›</span>','review('+i+')',p===null?'yellow':p?'green':'bad')}).join('')+'</div>')}
+function check(i,b){record().checks[i]=b;save();document.getElementById('count').textContent=record().checks.filter(Boolean).length}
+function rate(v){let q=item(),r=record();r.pass=v===2?q.points.every((_,i)=>r.checks[i]):!!v;mark(q.id,r.pass);review(run.pos)}
+function review(i){
+run.pos=i
+let q=item(),r=record(),v=r.v,p=r.pass,l=run.arr.length
+let yours=!ready(r)?'未作答':q.t===0?['√','×'][v[0]]:q.t===1?'ABCD'[v[0]]:v.join(' ／ ')+(r.paper?'　已在纸上作答或口述':'')
+let self=q.t>=3&&ready(r)
+let end='<div class="row">'+(run.one?btn('再答一次','solo('+q.id+','+run.t+')')+next(q,run.t):btn('回战报','summary()')+(i+1<l?btn('下一题 ›','review('+(i+1)+')','blue'):''))+'</div>'
+show('<section class="card"><h3>'+tag(q)+'　<span class="'+(p?'ok':'no')+'">'+(p===null?'请对照要点自评':p?'✓ 已通过':'已收进错题本')+'</span></h3><h2>'+esc(q.q)+'</h2>'+opts(q)+'<div class="quote">我的作答　'+esc(yours)+'</div>'+explanation(q)+(self?'<hr><h3>只勾选刚才独立答出的要点</h3>'+q.points.map((x,j)=>'<label><input type="checkbox" '+(r.checks[j]?'checked':'')+' onchange="check('+j+',this.checked)">'+esc(x)+'</label>').join('')+'<p>已覆盖 <b id="count">'+r.checks.filter(Boolean).length+'</b> / '+q.points.length+'。全部命中即过关。</p>'+btn('确认自评','rate(2)','yellow')+'<hr>':q.t===2&&ready(r)&&!p?'<p>自动核对只识别部分等价写法。'+btn('我已核实各空等价','rate(1)','small')+'</p>':'')+end+'</section>'+comic(q)+lab(q)+challenge(q)+end)
+if(q.steps)move(q.id,0)}
+home()
+</script></html>

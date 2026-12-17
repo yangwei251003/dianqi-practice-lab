@@ -6,6 +6,14 @@
 
 ![实训台总览](evidence/screens/home.png)
 
+## 独立模块与案例
+
+各目录保留自己的源码、使用说明及许可。请在所选子目录中安装依赖、运行或测试，避免混用环境和本地数据。
+
+- [loop-comic-lab](cases/loop-comic-lab/) · [打开在线演示](https://yangwei251003.github.io/dianqi-practice-lab/feedback/)　闭环漫画体验课 · 五道原创控制原理小练习，支持离线答题与记忆拼图
+- [penguin-reflection-lab](cases/penguin-reflection-lab/) · [打开在线演示](https://yangwei251003.github.io/dianqi-practice-lab/penguin/)　企鹅学习联想：4页静态创作原型，默认合成输入与本机规则；非诊断工具，可选个人后端另配。
+
+
 ## 看什么在变
 
 试试[07 风机自锁](https://yangwei251003.github.io/dianqi-practice-lab/#/lab/7)：留意松手后风机与辅助触点，再看断电恢复与保持运行的区别。在[32 光伏跟踪](https://yangwei251003.github.io/dianqi-practice-lab/#/lab/32)观察三维曲线板上的工作点，不必靠猜测面板亮度来判断功率。48 个工位都可观看分段原理演示、暂停和跳段；点「自己动手」回到个人工况，演示不计成绩。每个测量抽屉都能冻结当时的读数，不必让设备停下来。

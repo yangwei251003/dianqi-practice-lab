@@ -26,6 +26,14 @@ jobs:
       - run: npm test
       - run: npm run build
       - uses: actions/configure-pages@v5
+      - name: Assemble independent previews
+        run: |
+          mkdir -p dist/feedback
+          cp cases/loop-comic-lab/{index.html,preview.png,LICENSE} dist/feedback/
+          cd cases/penguin-reflection-lab
+          npm test
+          npm run build
+          cp -R _site ../../dist/penguin
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
