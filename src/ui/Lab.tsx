@@ -7,6 +7,7 @@ import { appendMove, formatValue, initialise, inputLabel, perform, replay, type 
 import type {Lesson, Move, Quiz} from '../core/types'
 import {sourceReserve} from '../core/source-reserve'
 import {advanceFilm, sequences, startFilm, type Film} from '../core/cinema'
+import {tasks} from '../core/scope'
 import {FieldNotes, FrameNav, Sheet} from './bench-widgets'
 import './studio.css'
 import { ComicArt, CourseArt } from '../visual/art'
@@ -108,7 +109,7 @@ export function Lab({lesson,saved,onSave}:{lesson:Lesson;saved?:Entry;onSave:(id
   const goToPart=(idx:number)=>{focus(idx);setView('rig');place.current?.scrollIntoView({block:'start',behavior:'instant'});place.current?.focus({preventScroll:true})}
   return <article className="lab" style={theme(lesson.id)} data-lesson={lesson.id} data-sim-time={state.time} data-goals={practice.goals} data-demonstrating={!!film} data-mode={entry.mode}>
     <div className="lab-breadcrumb"><a href="#/library"><ArrowLeft size={14}/> 实训场景</a><span>/</span>{groups[groupIndex(lesson.id)][0]}</div>
-    <header className="lab-heading"><div><Eyebrow>FIELD STATION / {num(lesson.id)}</Eyebrow><h1>{lesson.title}</h1><p>{lesson.context}</p></div><div><Badge lesson={lesson}/><button className="btn secondary" onClick={()=>{setPlaying(false);window.print()}}><Printer size={15}/>实验报告</button></div></header>
+    <header className="lab-heading"><div><Eyebrow>FIELD STATION / {num(lesson.id)}</Eyebrow><h1>{lesson.title}</h1><p>{lesson.context}</p></div><div><Badge lesson={lesson}/>{tasks.some(task=>task[0]===lesson.id)&&<a className="btn primary" href={'#/predict/'+lesson.id}><Activity size={16}/>预测实验</a>}<button className="btn secondary" onClick={()=>{setPlaying(false);window.print()}}><Printer size={15}/>实验报告</button></div></header>
     {status(lesson)!=='已开放'&&<div className="review-note"><ShieldAlert size={16}/>{lesson.review?'预习工位 · 涉及安全的内容尚未经相应资质人员签核，不列为正式实训。':'技术验收尚未发布，当前为预习工位。'} 仅用于离线模型推理。</div>}
     <div className="lab-workspace"><section className="apparatus" ref={place} tabIndex={-1}>
       <div className="panel-header"><span><i className="signal-dot"/>{entry.mode==='transfer'?'迁移工况':'虚拟工位'}</span>{entry.finished&&<button className="text-btn" onClick={()=>moveMode(entry.mode==='practice'?'transfer':'practice')}>复习{entry.mode==='practice'?'迁移':'主'}工况</button>}<small>教学仿真 · SIM</small></div>

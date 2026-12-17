@@ -5,6 +5,7 @@ import { byId, lessons } from '../core/catalog'
 import { Home, Library, Roadmap, Devices, Records, Sources, Construction } from './pages'
 import { Heading } from './common'
 
+const Scope=lazy(()=>import("./Scope"))
 const Lab=lazy(()=>import('./Lab').then(module=>({default:module.Lab})))
 const navItems=[
   {id:'home',title:'学习总览',icon:House}, {id:'route',title:'新生路线',icon:Compass},
@@ -30,7 +31,7 @@ export function App() {
   const [target,param]=path.split('/')
   const labId=target==='lab'?Number(param):0
   const lesson=byId(labId)
-  const title=target==='lab'?(lesson?.title??'未知实训'):[...navItems,...extras].find(item=>item.id===target)?.title??'未找到页面'
+  const title=target==='predict'?'预测实验':target==='lab'?(lesson?.title??'未知实训'):[...navItems,...extras].find(item=>item.id===target)?.title??'未找到页面'
   useEffect(()=>{
     const replaceRetiredRoute=()=>{
       if (/^#\/?motion(?:\?|$)/.test(window.location.hash)) window.history.replaceState(null,'','#/home')
@@ -71,7 +72,7 @@ export function App() {
       <a href="#/library/search" aria-label="搜索实训与设备" className="search-short"><Search size={15}/><span>查找实训</span></a><span className="local-pill"><i/>个人工作台</span></header>
       {notice&&<div className="notice" role="status">{notice}<button aria-label="关闭提示" onClick={()=>setNotice('')}><X size={15}/></button></div>}
       <main id="main-content" tabIndex={-1} className={'main '+(target==='lab'?'lab-main':'')}>
-        {target==='home'?<Home book={book}/>:target==='route'?<Roadmap book={book}/>:target==='library'?<Library key={param} book={book} filter={param}/>:target==='devices'?<Devices/>:target==='records'?<Records book={book} onRestore={restore}/>:target==='sources'?<Sources/>:target==='build'?<Construction/>:target==='lab'&&lesson?<Suspense fallback={<p role="status">正在打开实训工作台…</p>}><Lab key={lesson.id} lesson={lesson} saved={book.entries[lesson.id]} onSave={update}/></Suspense>:<><Heading code="404 / NO STATION" title="没有找到这个工位" sub="地址可能已更改，你的实验记录仍然保存在本机。"/><a className="btn primary" href="#/home">返回学习总览</a></>}
+        {target==='predict'?<Suspense fallback={<p role="status">准备实验读数…</p>}><Scope key={param} id={Number(param)}/></Suspense>:target==='home'?<Home book={book}/>:target==='route'?<Roadmap book={book}/>:target==='library'?<Library key={param} book={book} filter={param}/>:target==='devices'?<Devices/>:target==='records'?<Records book={book} onRestore={restore}/>:target==='sources'?<Sources/>:target==='build'?<Construction/>:target==='lab'&&lesson?<Suspense fallback={<p role="status">正在打开实训工作台…</p>}><Lab key={lesson.id} lesson={lesson} saved={book.entries[lesson.id]} onSave={update}/></Suspense>:<><Heading code="404 / NO STATION" title="没有找到这个工位" sub="地址可能已更改，你的实验记录仍然保存在本机。"/><a className="btn primary" href="#/home">返回学习总览</a></>}
       </main><footer className="footer"><span><BookOpen size={14}/> 电气实训台 · 工程实践手册</span><span>教学仿真 / 无真实设备连接</span></footer>
     </div>
   </div>

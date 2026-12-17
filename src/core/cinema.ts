@@ -60,7 +60,7 @@ function commands(lesson:Lesson,run:Run,text:string) {
 }
 export type Film={run:Run;index:number;elapsed:number;done:boolean}
 export function startFilm(lesson:Lesson):Film {return {run:commands(lesson,initialise(lesson),sequences[lesson.id][0].commands),index:0,elapsed:0,done:false}}
-export function advanceFilm(lesson:Lesson,film:Film,seconds:number):Film {
+export function advanceFilm(lesson:Lesson,film:Film,seconds:number,holdAtEnd=false):Film {
   const cues=sequences[lesson.id]
   let {run,index,elapsed,done}=film
   let remaining=Math.round(seconds*1e6)
@@ -68,8 +68,14 @@ export function advanceFilm(lesson:Lesson,film:Film,seconds:number):Film {
     const scene=cues[index],end=Math.round(scene.seconds*1e6),now=Math.round(elapsed*1e6),pulseAt=(Math.floor(now/650000)+1)*650000
     const step=Math.min(remaining,end-now,scene.pulse?pulseAt-now:Infinity)
     run=perform(lesson,run,step*scene.rate/1e6);elapsed=(now+step)/1e6;remaining-=step
-    if(now+step===end){if(index+1===cues.length)done=true;else {index++;elapsed=0;run=commands(lesson,run,cues[index].commands)}}
+    if(now+step===end){if(holdAtEnd && remaining===0) break; if(index+1===cues.length)done=true;else {index++;elapsed=0;run=commands(lesson,run,cues[index].commands)}}
     else if(scene.pulse&&now+step===pulseAt)run=commands(lesson,run,scene.pulse)
   }
   return {run,index,elapsed,done}
+}
+
+export function enterNextCue(lesson:Lesson,film:Film):Film {
+  const cues=sequences[lesson.id],index=film.index+1
+  if(!cues[index]||film.elapsed!==cues[index-1].seconds) throw Error('未到切换点')
+  return {run:commands(lesson,film.run,cues[index].commands),index,elapsed:0,done:false}
 }
