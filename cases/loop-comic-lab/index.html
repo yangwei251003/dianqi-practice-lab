@@ -52,9 +52,43 @@ function save(){try{localStorage.setItem(key,JSON.stringify(st))}catch{persist=f
 const btn=(v,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+v+'</button>',tag=q=>names[q.t]+' '+String(q.i).padStart(2,'0'),ids=o=>Object.keys(o).length,score=()=>ids(st.pass),ans=q=>(q.t===2?q.a.replaceAll('|','　／　'):q.a)+(q.o.length?' · '+q.o['ABCD'.indexOf(q.a)]:''),opts=q=>q.o.map((o,i)=>'<div><b>'+'ABCD'[i]+'</b>　'+esc(o)+'</div>').join('')
 function show(s,top=true){app.innerHTML=s;save();if(top)scrollTo(0,0)}
 function meter(a,b){return '<div class="meter"><i style="width:'+100*a/b+'%"></i></div>'+a+' / '+b+' 已通过'}
+function pot(){
+  show(`<section class="card" id="pot"><button onclick="home()">回地图</button>
+    <h2>水分读数，骗过了谁？</h2><p>目标和初始真实水分均为 50%。读数 = 真实水分 + 偏差。控制器只看读数。</p>
+    <label>传感器偏差 <output id="biasValue">−10 个百分点</output>
+    <input style="display:block;width:100%;min-height:44px" type="range" id="bias" min="-20" max="20" value="-10"></label>
+    <p>与无偏差时相比，第一步会怎样浇水？</p>
+    <div class="row"><button>减少</button><button>不变</button><button>增加</button></div>
+    <div id="forecast" role="status"></div>
+    <details><summary>查看教学模型</summary>每步水分减少 2 点。补水量为 2 + 0.4 × (50 − 读数)，限制在 0 至 8 点。这里只模拟反馈方向，不作为实际灌溉参数。</details></section>`)
+  const bar=document.querySelector('#bias'), out=document.querySelector('#forecast')
+  bar.oninput=()=>{
+    document.querySelector('#biasValue').textContent=bar.value+' 个百分点'
+    out.textContent='条件变化了，请重新预测。'
+  }
+  document.querySelectorAll('#pot .row button').forEach((b,k)=>b.onclick=()=>{
+    const bias=Number(bar.value), levels=[50], doses=[]
+    for(let i=0;i<12;i++){
+      const dose=Math.min(8,Math.max(0,2+.4*(50-levels[i]-bias)))
+      doses.push(dose)
+      levels.push(levels[i]+dose-2)
+    }
+    const line=offset=>levels.map((v,i)=>(26+i*26)+','+(110-(v+offset-50)*3)).join(' ')
+    out.innerHTML=`<h3>${k===1-Math.sign(bias)?'预测吻合':'再看读数与真实值的区别'}</h3>
+      <p>首读 ${50+bias}%，首步补 ${doses[0].toFixed(1)} 点（基准 2）。第 12 步真实水分 ${levels[12].toFixed(1)}%。</p>
+      <svg role="img" aria-label="十二步水分对照" viewBox="0 0 370 218" style="display:block;width:100%;max-width:700px;background:#f4f8ff">
+      <path stroke="#647488" stroke-dasharray="3 4" d="M25 110H350"/><text x="3" y="105" font-size="12">50</text>
+      <polyline fill="none" stroke="#01654b" stroke-width="4" points="${line(0)}"/>
+      <polyline fill="none" stroke="#a63809" stroke-dasharray="7 4" stroke-width="3" points="${line(bias)}"/>
+      <text x="22" y="200">起点</text><text x="292" y="200">第 12 步</text></svg>
+      <p>绿实线为真实水分，橙虚线为读数，中间水平线为目标。${bias===0?'三线重合。':bias<0?'低估水分导致多浇。':'高估水分导致少浇。'}</p>
+      <details><summary>逐步核对真实值 / 读数</summary>${levels.map((v,i)=>'<p>'+i+' · '+v.toFixed(1)+'% / '+(v+bias).toFixed(1)+'%</p>').join('')}</details>`
+  })
+}
 function home(){
 let need=(st.seen[st.last]&&!st.pass[st.last]?db[st.last]:null)||db.find(q=>q.t===3&&!st.pass[q.id])||db.find(q=>!st.pass[q.id])||db[0]
 show(`<section class="banner"><div><div class="kicker">自控研究所　/　互动体验</div><h1>跟着小橘，修好控制台</h1><p>小橘提问，阿环画图。读完就合上漫画，试着自己答。</p><div class="row">${btn(score()||ids(st.seen)?'继续闯关':'从简答题开始','learn('+need.id+')','blue')}${btn('随机抽卷','setup()')}</div></div><div class="poster">${hero(true,0)+hero(false,1)}</div></section>
+<section class="card"><h2>花盆实验 · 探头偏了怎么办？</h2><p>土壤真的变干了，还是仪表读低了？先预测，再看 12 步的水分变化。</p>${btn('进入偏差实验','pot()')}</section>
 <div class="row spread"><h2 style="margin:0">我的关卡　${score()} / ${db.length}</h2><b>★ 记忆徽章　${ids(st.medals||{})} / ${db.filter(q=>q.t>=3).length}</b><div class="row">${st.exam?btn(st.exam.done?'查看上次试卷':'继续上次试卷','resume()','green'):''}${btn('错题重练 · '+ids(st.bad),'catalog(5)')}</div></div>
 <div class="grid trio">${names.slice(0,5).map((n,i)=>{let bank=group(i);return btn('<span class="num">0'+(i+1)+'</span><strong>'+n+'题　→</strong><small>'+(demo?'原创示例':desc[i])+'</small>'+meter(bank.filter(q=>st.pass[q.id]).length,bank.length),'catalog('+i+')',i===3?'yellow':i===4?'green':'')}).join('')}
 ${btn('<span class="num">★</span><strong>模拟考场　→</strong>按题型随机抽取，交卷后揭晓答案<br><br>'+(demo?'5 题体验':'课堂小测'),'setup()')}</div>

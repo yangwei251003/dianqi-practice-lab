@@ -24,6 +24,9 @@
     return;
   }
 
+  if (new URLSearchParams(location.search).get('case') === 'motor') {
+    dreamInput.value = '答辩演示时，电机转速下降，红灯闪烁。';
+  }
   let busy = false;
   resultsSection.hidden = true;
 
@@ -139,9 +142,9 @@
     if (hints.length >= 2) {
       mechanisms.push("凝缩");
     }
-    const mechanismText = Array.from(new Set(mechanisms)).join("、");
+    const mechanismText = Array.from(new Set(mechanisms)).join('、');
     const hintText = hints.length ? `预设创作提示：${hints.join("；")}。` : "这是没有匹配到特定词条时的固定写作示例。";
-    return `${hintText}本示例用“${mechanismText}”等历史叙事标签组织“${topic.topic}”的课程联想，不推断真实心理状态。`;
+    return `${hintText}练习方向：${topic.topic}。可选创作标签：${mechanismText}。`;
   }
 
   function buildQuote(topic) {
@@ -203,13 +206,79 @@
     return [];
   }
 
+  const exercises = {
+  "plc": [
+    "虚拟指示灯由 A 与 B 同时为真时点亮。A=1、B=0，灯亮吗？",
+    "亮",
+    "灭",
+    "与逻辑要求两个输入都为 1。",
+    "绘制双输入与逻辑的四行真值表",
+    "00、01、10 对应灭，11 对应亮。"
+  ],
+  "analog": [
+    "理想比例放大 3 倍，输入 0.4 V，输出在限幅内是多少？",
+    "1.2 V",
+    "0.12 V",
+    "输出等于输入乘以增益。",
+    "画增益为 3、输出限制在 ±2 V 的输入输出图",
+    "0.4 V 得 1.2 V，1 V 的理想值为 3 V，实际示例封顶 2 V。"
+  ],
+  "motor": [
+    "模拟电机目标 900 转/分，反馈 750 转/分。按目标减反馈，偏差是多少？",
+    "−150 转/分",
+    "+150 转/分",
+    "900 − 750 = +150。正号表示读数低于目标，单次读数无法解释原因。",
+    "做一张目标、反馈、偏差三列表",
+    "目标 900，反馈 750、900、950 时，偏差依次为 +150、0、−50 转/分。"
+  ],
+  "digital": [
+    "上升沿采样。D 在上升沿前后稳定为 1，之后才变 0。这一拍采到什么？",
+    "1",
+    "0",
+    "读取采样沿附近的稳定值。",
+    "画两个上升沿的时序草图",
+    "标出两个采样瞬间。输入依次稳定为 1、0，输出在对应采样后依次为 1、0。"
+  ],
+  "signal": [
+    "每秒采样 1000 次，采样间隔是多少？",
+    "10 ms",
+    "1 ms",
+    "间隔是采样率的倒数。",
+    "做一张采样率与间隔换算表",
+    "500、1000、2000 Hz 分别对应 2、1、0.5 ms。"
+  ],
+  "embedded": [
+    "定时任务每 20 ms 触发一次，第一秒内从第 20 ms 到第 1000 ms 共几次？",
+    "50",
+    "20",
+    "1000 ÷ 20 = 50。",
+    "画一个整秒内的任务表",
+    "20、40、60…1000 ms。若另计启动时刻则多一次。"
+  ]
+};
+  const practice = document.createElement('section');
+  practice.className = 'bench';
+  resultsSection.prepend(practice);
+  function challenge(text) {
+    const course = findTopic(text);
+    const [question,a,b,why] = exercises[course.code || 'motor'];
+    const hit = course.keywords?.filter(word => text.toLowerCase().includes(word)) || [];
+    const reason = hit.length ? '命中「'+hit.join('、')+'」 · '+course.topic : '未命中课程词，试做电机示例';
+    practice.innerHTML = `<small>课后自测 / 本机规则独立选题</small><h2>${reason}</h2>
+      <p>${question}</p><button type="button">${a}</button><button type="button">${b}</button>
+      <p role="status">先作答，再看依据。</p>`;
+    practice.querySelectorAll('button').forEach((button,i) => button.onclick = () => {
+      const correct = ['motor','plc','signal'].includes(course.code || 'motor') ? 1 : 0;
+      practice.querySelector('[role=status]').textContent = i===correct ? '答对了。'+why : '再试一次。'+why;
+    });
+  }
   function updatePath(course) {
     const link = document.querySelector("[data-role='path-link']");
     if (!link) return;
     link.href = course?.code ? "paths.html#" + course.code : "paths.html";
     link.textContent = course?.code ? "浏览路径库 · " + course.topic : "浏览路径库";
   }
-  dreamInput.addEventListener('input', () => updatePath(null));
+  dreamInput.addEventListener('input', () => { updatePath(null); resultsSection.hidden = true; });
 
   async function runAnalysis() {
     if (busy) return;
@@ -269,6 +338,12 @@
     }
     if (quoteEl) quoteEl.textContent = quote;
     if (text===dreamInput.value.trim()) updatePath(apiResult ? null : findTopic(text));
+    if (text !== dreamInput.value.trim()) {
+      resultsSection.hidden = true;
+      if (tipEl) tipEl.textContent = '输入已变更，请重新生成。';
+      return;
+    }
+    challenge(text);
     resultsSection.hidden = false;
     resultsSection.classList.add("is-visible");
     resultsSection.dataset.resultMode = apiResult ? "configured-provider-unverified" : "offline-rules";

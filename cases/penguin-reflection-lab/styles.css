@@ -840,3 +840,10 @@ table th {
 @media(prefers-reduced-motion:reduce){.results .result-card{animation:none!important;opacity:1!important;transform:none!important}.results{transition:none!important}}
 .flow-card[id] { scroll-margin-top: 8rem; }
 .flow-card:target { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.bench{padding:1.25rem;border:1px solid #98bdb7;border-left:5px solid #156254;background:#f2faf6;color:#173f39;border-radius:12px;margin:12px auto;max-width:880px;overflow-wrap:anywhere;line-height:1.7}
+.bench p,.bench h2,.bench small,.bench a{color:#143e38}
+.bench summary,.bench button{cursor:pointer;font-weight:700;min-height:44px;padding:9px}
+.bench button{background:#15594f;color:white;border:0;border-radius:6px;font-size:1rem;margin:5px}
+.bench summary:focus-visible,.bench button:focus-visible{outline:3px solid #7f3904}
+.compare-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:12px}
